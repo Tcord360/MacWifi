@@ -7,7 +7,7 @@
 // every so often while it's not on the best network it could be on.
 
 import Foundation
-import CoreWLAN
+@preconcurrency import CoreWLAN
 import CoreLocation
 import AppKit
 
@@ -161,7 +161,7 @@ final class WifiSwitcher: NSObject, ObservableObject, CLLocationManagerDelegate 
     // MARK: Location (macOS only reveals network names to apps with Location Services access)
 
     var hasLocationAccess: Bool {
-        locationStatus == .authorizedAlways || locationStatus == .authorizedWhenInUse || locationStatus == .authorized
+        locationStatus == .authorizedAlways || locationStatus == .authorized
     }
 
     func requestLocation() {
